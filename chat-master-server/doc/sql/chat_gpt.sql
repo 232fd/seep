@@ -222,23 +222,27 @@ CREATE TABLE `gpt_model` (
   `name` varchar(32) NOT NULL DEFAULT '' COMMENT '模型名称',
   `icon` varchar(255) NOT NULL DEFAULT '' COMMENT '模型logo',
   `model` varchar(32) NOT NULL DEFAULT '' COMMENT '模型名称',
+  `local_model_type` int(1) NOT NULL DEFAULT '0' COMMENT '本地模型类型：1、Langchian；2、ollama；3、Giteeai',
+  `model_url` varchar(255) NOT NULL DEFAULT '' COMMENT '模型接口',
+  `knowledge` varchar(255) NOT NULL DEFAULT '' COMMENT '知识库名称',
   `version` varchar(64) NOT NULL DEFAULT '' COMMENT '模型版本',
   `status` smallint(6) NOT NULL DEFAULT '1' COMMENT '状态 0 禁用 1 启用',
   `deleted` int(1) NOT NULL DEFAULT '0' COMMENT '是否删除 0->未删除;1->已删除',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='大模型信息';
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='大模型信息';
 
 -- ----------------------------
 -- Records of gpt_model
 -- ----------------------------
 BEGIN;
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (1, 'System', '2023-12-01 01:23:51', 'System', '2024-05-30 11:57:45', 'ChatGPT', '', 'ChatGPT', 'gpt-3.5-turbo-0613', 1, 0);
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (2, 'System', '2023-12-01 01:24:43', 'System', '2023-12-01 01:27:06', '文心一言', '', 'WENXIN', 'ERNIE_Bot_turbo', 1, 0);
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (3, 'System', '2023-12-01 01:25:18', 'System', '2023-12-01 01:26:11', '通义千问', '', 'QIANWEN', 'qwen-turbo', 1, 0);
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (4, 'System', '2023-12-01 01:25:29', 'System', '2023-12-01 01:25:58', '讯飞星火', '', 'SPARK', 'v2.1', 1, 0);
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (5, 'System', '2023-12-27 00:38:20', 'admin', '2024-05-30 11:57:32', '智谱清言', '', 'ChatGLM', 'chatGLM_6b_SSE', 1, 0);
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (6, 'System', '2024-05-23 21:30:06', 'System', '2024-05-23 21:30:25', '月之暗面', '', 'Moonshot', 'moonshot-v1-8k', 1, 0);
-INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `version`, `status`, `deleted`) VALUES (7, 'System', '2024-05-23 21:30:13', 'System', '2024-05-23 21:30:25', '书生·浦语', '', 'Internlm', 'internlm2-latest', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (1, 'System', '2023-12-01 01:23:51', 'System', '2024-09-14 15:52:55', 'ChatGPT', '', 'ChatGPT', 0, '', '', 'gpt-3.5-turbo-0613', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (2, 'System', '2023-12-01 01:24:43', 'System', '2024-09-14 15:52:55', '文心一言', '', 'WENXIN', 0, '', '', 'ERNIE_Bot_turbo', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (3, 'System', '2023-12-01 01:25:18', 'System', '2024-09-14 15:52:55', '通义千问', '', 'QIANWEN', 0, '', '', 'qwen-turbo', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (4, 'System', '2023-12-01 01:25:29', 'System', '2024-09-14 15:52:55', '讯飞星火', '', 'SPARK', 0, '', '', 'v2.1', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (5, 'System', '2023-12-27 00:38:20', 'admin', '2024-09-14 15:52:55', '智谱清言', '', 'ChatGLM', 0, '', '', 'chatGLM_6b_SSE', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (6, 'System', '2024-05-23 21:30:06', 'System', '2024-09-14 15:52:55', '月之暗面', '', 'Moonshot', 0, '', '', 'moonshot-v1-8k', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (7, 'System', '2024-05-23 21:30:13', 'System', '2024-09-14 15:52:55', '书生·浦语', '', 'Internlm', 0, '', '', 'internlm2-latest', 1, 0);
+INSERT INTO `gpt_model` (`id`, `create_user`, `create_time`, `update_user`, `update_time`, `name`, `icon`, `model`, `local_model_type`, `model_url`, `knowledge`, `version`, `status`, `deleted`) VALUES (8, 'admin', '2024-09-14 16:02:10', 'admin', '2024-09-14 17:55:03', '本地模型', '', 'LocalLM', 1, 'http://192.168.110.141:7861', '', 'chatglm3-6b', 1, 0);
 COMMIT;
 
 -- ----------------------------
