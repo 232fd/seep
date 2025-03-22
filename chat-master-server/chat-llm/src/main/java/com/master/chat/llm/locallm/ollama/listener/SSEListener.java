@@ -105,7 +105,6 @@ public class SSEListener {
                 .build();
         ApplicationContextUtil.getBean(GptService.class).saveChatMessage(chatMessage);
         return false;
-
     }
 
     private void output() {
@@ -155,6 +154,5 @@ public class SSEListener {
             emitter.onComplete();
         }, BackpressureStrategy.BUFFER);
     }
-
 
 }
