@@ -57,9 +57,9 @@ spring:
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*Mapper.xml
   #实体扫描，多个package用逗号或者分号分隔
-  typeAliasesPackage: com.master.chat.gpt.entity;com.master.chat.sys.entity
+  typeAliasesPackage: com.master.chat.core.entity;com.master.chat.sys.entity
   # 支持统配符 * 或者 ; 分割
-  typeEnumsPackage: com.master.chat.gpt.enums;com.master.chat.sys.enums
+  typeEnumsPackage: com.master.chat.core.enums;com.master.chat.sys.enums
   global-config:
     db-config:
       #主键类型  0:"数据库ID自增", 1:"用户输入ID",2:"全局唯一ID (数字类型唯一ID)", 3:"全局唯一ID UUID";
