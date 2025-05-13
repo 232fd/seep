@@ -4,6 +4,9 @@ import com.master.chat.client.enums.ChatModelEnum;
 import com.master.chat.common.config.dto.BaseInfoDTO;
 import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.enums.IntegerEnum;
+import com.master.chat.core.mapper.ModelMapper;
+import com.master.chat.core.pojo.entity.Model;
+import com.master.chat.core.pojo.vo.ModelVO;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.constant.BaseConfigConstant;
 import com.master.chat.core.mapper.OpenkeyMapper;
@@ -22,6 +25,7 @@ import com.master.chat.llm.wenxin.WenXinClient;
 import com.master.chat.sys.service.IBaseConfigService;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.logging.HttpLoggingInterceptor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -74,6 +78,9 @@ public class InitLLMBean {
                 .build();
     }
 
+    @Resource
+    ModelMapper modelMapper;
+
     /**
      * DeepSeek
      *
@@ -86,8 +93,10 @@ public class InitLLMBean {
             log.error("未加载到DeepSeektoken数据");
             return new DeepSeekClient();
         }
+        Model byModel = modelMapper.getByModel(ChatModelEnum.DEEPSEEK.getValue());
         return DeepSeekClient
                 .builder()
+                .apiHost(byModel.getModelUrl())
                 .apiKey(openkeys.stream().map(v -> v.getAppKey()).collect(Collectors.toList()))
                 //自定义key使用策略 默认随机策略
                 .keyStrategy(new KeyRandomStrategy())
