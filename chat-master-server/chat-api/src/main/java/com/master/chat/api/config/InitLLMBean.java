@@ -1,5 +1,7 @@
 package com.master.chat.api.config;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.master.chat.client.enums.ChatModelEnum;
 import com.master.chat.common.config.dto.BaseInfoDTO;
 import com.master.chat.common.constant.StringPoolConstant;
@@ -93,10 +95,15 @@ public class InitLLMBean {
             log.error("未加载到DeepSeektoken数据");
             return new DeepSeekClient();
         }
-        Model byModel = modelMapper.getByModel(ChatModelEnum.DEEPSEEK.getValue());
+
+        //模型信息
+        Model deepSeekModelInfo = modelMapper.selectOne(
+                new LambdaQueryWrapper<Model>()
+                        .eq(Model::getModel, ChatModelEnum.DEEPSEEK.getValue())
+        );
         return DeepSeekClient
                 .builder()
-                .apiHost(byModel.getModelUrl())
+                .apiHost(deepSeekModelInfo.getModelUrl())
                 .apiKey(openkeys.stream().map(v -> v.getAppKey()).collect(Collectors.toList()))
                 //自定义key使用策略 默认随机策略
                 .keyStrategy(new KeyRandomStrategy())

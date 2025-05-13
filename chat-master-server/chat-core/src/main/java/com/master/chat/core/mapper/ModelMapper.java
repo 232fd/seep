@@ -45,7 +45,4 @@ public interface ModelMapper extends BaseMapper<Model> {
      */
     ModelVO getModel(@Param("q") Query query);
 
-
-    Model getByModel(@Param("model") String model);
-
 }
