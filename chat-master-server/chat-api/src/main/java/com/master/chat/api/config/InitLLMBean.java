@@ -50,6 +50,8 @@ public class InitLLMBean {
     private OpenkeyMapper openkeyMapper;
     @Resource
     private IBaseConfigService baseConfigService;
+    @Resource
+    ModelMapper modelMapper;
 
     @Bean
     public OpenAiClient openAiClient() {
@@ -80,8 +82,7 @@ public class InitLLMBean {
                 .build();
     }
 
-    @Resource
-    ModelMapper modelMapper;
+
 
     /**
      * DeepSeek
