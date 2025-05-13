@@ -65,4 +65,12 @@
         limit 1
     </select>
 
+    <select id="getByModel" resultMap="BaseResultMap">
+        select
+        *
+        from gpt_model
+        where
+        model = #{model,jdbcType=VARCHAR}
+    </select>
+
 </mapper>
