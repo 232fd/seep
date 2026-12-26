@@ -131,14 +131,14 @@ docker run --network="host" -d --name redis --restart always -p 6379:6379 -v /us
 ```
 
 ### 运行ChatMaster服务端
-> 服务端版本号：1.1.9，
+> 服务端版本号：1.1.9，源码已升级至 Spring Boot 3.5 / JDK 17，自行构建镜像请使用仓库内 `deploy/server/Dockerfile`（基础镜像 eclipse-temurin:17-jre）
 
 ```shell
 # 拉取Chat-Master服务端镜像
 docker pull registry.cn-beijing.aliyuncs.com/chat-master/master-server:[服务端版本号]
 # 运行Chat-Master服务端容器
 # SPRING_PROFILES_ACTIVE变量可切换服务端的配置文件启动，如dev、test、prod
-docker run --network="host" --name chat-master-server --restart always -p 8088:8088 -d registry.cn-beijing.aliyuncs.com/chat-master/master-server:1.1.9 --SPRING_PROFILES_ACTIVE=dev
+docker run --network="host" --name chat-master-server --restart always -p 8088:8088 -d registry.cn-beijing.aliyuncs.com/chat-master/master-server:1.1.9 -e SPRING_PROFILES_ACTIVE=dev
 ```
 
 ### 运行ChatMaster客户端
@@ -202,7 +202,7 @@ pnpm build:prod
 
 ### 运行服务端（chat-master-server）
 - 环境安装（选择下方的下载链接或自行百度下载）
-    - Jdk1.8（[Windows](https://www.oracle.com/java/technologies/downloads/#java8) / [Linux、Mac](https://www.oracle.com/java/technologies/downloads/#java8)）
+    - Jdk17（[Windows](https://adoptium.net/zh-CN/temurin/releases/?version=17) / [Linux、Mac](https://adoptium.net/zh-CN/temurin/releases/?version=17)）
     - Mysql5.7（[Windows](https://dev.mysql.com/downloads/installer/) / [Linux、Mac](https://dev.mysql.com/downloads/mysql/5.7.html)）
     - Redis（[Windows](https://github.com/microsoftarchive/redis/releases) / [Linux、Mac](https://redis.io/download)）
     - Maven（[Windows](https://maven.apache.org/download.cgi) / [Linux、Mac](https://maven.apache.org/download.cgi)）
