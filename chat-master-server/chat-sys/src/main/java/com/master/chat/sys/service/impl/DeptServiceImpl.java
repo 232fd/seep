@@ -8,7 +8,7 @@ import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.common.utils.TreeUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.DeptMapper;
@@ -61,18 +61,18 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements ID
         QueryWrapper<Dept> qw = new QueryWrapper<>();
         qw.lambda().like(ValidatorUtil.isNotNull(query.getName()), Dept::getName, query.getName());
         qw.lambda().like(ValidatorUtil.isNotNull(query.getStatus()), Dept::getStatus, query.getStatus());
-        return ResponseInfo.success(DozerUtil.convertor(deptMapper.selectList(qw), DeptVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(deptMapper.selectList(qw), DeptVO.class));
     }
 
     @Override
     public ResponseInfo<DeptVO> getDeptById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(deptMapper.selectById(id), DeptVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(deptMapper.selectById(id), DeptVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveDept(DeptCommand command) {
-        Dept dept = DozerUtil.convertor(command, Dept.class);
+        Dept dept = BeanConvertUtil.convertor(command, Dept.class);
         dept.setCreateUser(command.getOperater());
         deptMapper.insert(dept);
         updateDept(dept, command.getParentId());
@@ -84,7 +84,7 @@ public class DeptServiceImpl extends ServiceImpl<DeptMapper, Dept> implements ID
     public ResponseInfo updateDept(DeptCommand command) {
         Dept dept = getDept(command.getId());
         dept.setUpdateUser(command.getOperater());
-        DozerUtil.convertor(command, dept);
+        BeanConvertUtil.convertor(command, dept);
         updateDept(dept, command.getParentId());
         return ResponseInfo.success();
     }

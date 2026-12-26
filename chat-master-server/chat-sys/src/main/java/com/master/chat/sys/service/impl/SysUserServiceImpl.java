@@ -16,7 +16,7 @@ import com.master.chat.common.enums.ResponseEnum;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
 import com.master.chat.common.exception.PermissionException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.util.JWTPasswordEncoder;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.DeptMapper;
@@ -94,7 +94,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         if (ValidatorUtil.isNull(sysUser)) {
             return null;
         }
-        SysUserVO userVO = DozerUtil.convertor(sysUser, SysUserVO.class);
+        SysUserVO userVO = BeanConvertUtil.convertor(sysUser, SysUserVO.class);
         SysUserRolesDTO sysUserRole = sysUserRoleService.getSysUserRoles(sysUser.getId(), sysUser.getUsername()).getData();
         userVO.setRoleIds(sysUserRole.getRoleIds());
         userVO.setDeptIds(sysUserDeptService.getSysUserDeptIds(sysUser.getId()).getData());
@@ -147,7 +147,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         if (ValidatorUtil.isNotNull(sysUser)) {
             return ResponseInfo.customizeError(ResponseEnum.NAME_IS_EXIST);
         }
-        sysUser = DozerUtil.convertor(command, SysUser.class);
+        sysUser = BeanConvertUtil.convertor(command, SysUser.class);
         sysUser.setCreateUser(command.getOperater());
         sysUser.setUid(UUID.randomUUID().toString());
         if (ValidatorUtil.isNull(sysUser.getNickName())) {
@@ -168,7 +168,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             throw new PermissionException();
         }
         command.setPassword(null);
-        DozerUtil.convertor(command, sysUser);
+        BeanConvertUtil.convertor(command, sysUser);
         sysUser.setUpdateUser(command.getOperater());
         sysUserMapper.updateById(sysUser);
         saveUserInfo(command, sysUser.getId());

@@ -9,8 +9,7 @@ import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.enums.OssEnum;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.framework.config.SystemConfig;
-import com.master.chat.framework.util.AliyunOSSUtil;
-import com.master.chat.framework.util.TencentCOSUtil;
+import com.master.chat.framework.util.FileStorageUtil;
 import com.master.chat.framework.util.file.FileInfo;
 import com.master.chat.framework.util.file.FileUploadUtils;
 import com.master.chat.framework.validator.ValidatorUtil;
@@ -101,10 +100,8 @@ public class UserController extends BaseAppController {
             String filePath = SystemConfig.uploadPath + getPathName(pathName);
             fileInfo = FileUploadUtils.upload(filePath, file);
             fileInfo.setFileUrl(SystemConfig.baseUrl + fileInfo.getFileUrl());
-        } else if (OssEnum.ALI.getValue().equals(extraInfo.getOssType())) {
-            fileInfo = AliyunOSSUtil.uploadFile(extraInfo, file, getPathName(pathName));
-        } else if (OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
-            fileInfo = TencentCOSUtil.upload(extraInfo, file, FileUploadUtils.getPathName(pathName));
+        } else if (OssEnum.ALI.getValue().equals(extraInfo.getOssType()) || OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
+            fileInfo = FileStorageUtil.upload(extraInfo, file, getPathName(pathName));
         } else {
             return ResponseInfo.validateFail("未知的上传文件方式，上传失败");
         }

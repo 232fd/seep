@@ -11,7 +11,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
 import com.master.chat.common.utils.DateUtil;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.BaseConfigMapper;
 import com.master.chat.sys.pojo.command.BaseConfigCommand;
@@ -68,7 +68,7 @@ public class BaseConfigServiceImpl extends ServiceImpl<BaseConfigMapper, BaseCon
 
     @Override
     public ResponseInfo<BaseConfigVO> getBaseConfigById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getBaseConfig(id), BaseConfigVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getBaseConfig(id), BaseConfigVO.class));
     }
 
     @Override
@@ -106,7 +106,7 @@ public class BaseConfigServiceImpl extends ServiceImpl<BaseConfigMapper, BaseCon
         if (ValidatorUtil.isNotNull(baseConfig)) {
             return updateBaseConfig(command);
         }
-        baseConfig = DozerUtil.convertor(command, BaseConfig.class);
+        baseConfig = BeanConvertUtil.convertor(command, BaseConfig.class);
         baseConfig.setCreateUser(command.getOperater());
         baseConfigMapper.insert(baseConfig);
         return ResponseInfo.success();

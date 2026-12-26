@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.RedemptionMapper;
 import com.master.chat.core.pojo.command.RedemptionCommand;
@@ -62,13 +62,13 @@ public class RedemptionServiceImpl extends ServiceImpl<RedemptionMapper, Redempt
 
     @Override
     public ResponseInfo<RedemptionVO> getRedemptionById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getRedemption(id), RedemptionVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getRedemption(id), RedemptionVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveRedemption(RedemptionCommand command) {
-        Redemption redemption = DozerUtil.convertor(command, Redemption.class);
+        Redemption redemption = BeanConvertUtil.convertor(command, Redemption.class);
         redemption.setCreateUser(command.getOperater());
         redemptionMapper.insert(redemption);
         return ResponseInfo.success();
@@ -78,7 +78,7 @@ public class RedemptionServiceImpl extends ServiceImpl<RedemptionMapper, Redempt
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateRedemption(RedemptionCommand command) {
         Redemption redemption = getRedemption(command.getId());
-        DozerUtil.convertor(command, redemption);
+        BeanConvertUtil.convertor(command, redemption);
         redemption.setUpdateUser(command.getOperater());
         redemption.setUpdateTime(LocalDateTime.now());
         redemptionMapper.updateById(redemption);

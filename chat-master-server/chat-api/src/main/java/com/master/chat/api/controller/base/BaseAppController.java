@@ -12,7 +12,7 @@ import com.master.chat.core.pojo.entity.User;
 import com.master.chat.core.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * app基础接口抽象类

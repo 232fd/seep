@@ -7,12 +7,12 @@ import com.master.chat.sys.mapper.DeptMapper;
 import com.master.chat.sys.mapper.SysUserDeptMapper;
 import com.master.chat.sys.pojo.entity.SysUserDept;
 import com.master.chat.sys.service.ISysUserDeptService;
-import org.apache.commons.beanutils.ConvertUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -37,7 +37,7 @@ public class SysUserDeptServiceImpl extends ServiceImpl<SysUserDeptMapper, SysUs
         List<Long[]> result = new ArrayList<>();
         deptIds.stream().forEach(v -> {
             String[] str = deptMapper.selectById(v).getTreePath().split(StringPoolConstant.DASH);
-            result.add((Long[]) ConvertUtils.convert(str, Long.class));
+            result.add(Arrays.stream(str).map(Long::valueOf).toArray(Long[]::new));
         });
         return ResponseInfo.success(result);
     }

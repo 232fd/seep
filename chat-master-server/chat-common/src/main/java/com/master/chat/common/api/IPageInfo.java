@@ -1,6 +1,6 @@
 package com.master.chat.common.api;
 
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -55,7 +55,7 @@ public class IPageInfo<T> implements Serializable {
      * @return
      */
     public static <T, S> IPageInfo<T> getIPage(long current, long size, long total, List<S> records, Class<T> clz) {
-        return new IPageInfo<T>(current, size, total, DozerUtil.convertor(records, clz));
+        return new IPageInfo<T>(current, size, total, BeanConvertUtil.convertor(records, clz));
     }
 
 }

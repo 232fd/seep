@@ -16,7 +16,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.IntegerEnum;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.AssistantMapper;
 import com.master.chat.core.mapper.ChatMapper;
@@ -97,12 +97,12 @@ public class ChatMessageServiceImpl extends ServiceImpl<ChatMessageMapper, ChatM
                 .eq(ChatMessage::getChatId, chatId).eq(ChatMessage::getStatus, IntegerEnum.TWO.getValue())
                 .orderByDesc(ChatMessage::getId).last("limit 10"));
         chatMessages = chatMessages.stream().sorted(Comparator.comparing(ChatMessage::getId)).collect(Collectors.toList());
-        return ResponseInfo.success(DozerUtil.convertor(chatMessages, ChatMessageDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(chatMessages, ChatMessageDTO.class));
     }
 
     @Override
     public ResponseInfo<ChatMessageVO> getChatMessageById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getChatMessage(id), ChatMessageVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getChatMessage(id), ChatMessageVO.class));
     }
 
     @Override
@@ -114,7 +114,7 @@ public class ChatMessageServiceImpl extends ServiceImpl<ChatMessageMapper, ChatM
     @Override
     public ResponseInfo<ChatMessageDTO> getChatByMessageId(String messageId) {
         ChatMessage chatMessage = getChatMessageByMessageId(messageId);
-        return ResponseInfo.success(DozerUtil.convertor(chatMessage, ChatMessageDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(chatMessage, ChatMessageDTO.class));
     }
 
     @Override
@@ -136,7 +136,7 @@ public class ChatMessageServiceImpl extends ServiceImpl<ChatMessageMapper, ChatM
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveChatMessage(ChatMessageCommand command) {
-        ChatMessage chatMessage = DozerUtil.convertor(command, ChatMessage.class);
+        ChatMessage chatMessage = BeanConvertUtil.convertor(command, ChatMessage.class);
         chatMessageMapper.insert(chatMessage);
         return ResponseInfo.success();
     }
@@ -152,7 +152,7 @@ public class ChatMessageServiceImpl extends ServiceImpl<ChatMessageMapper, ChatM
                 .status(ChatStatusEnum.REPLY.getValue())
                 .build();
         chatMessageMapper.insert(chatMessage);
-        messages.add(DozerUtil.convertor(chatMessage, ChatMessageDTO.class));
+        messages.add(BeanConvertUtil.convertor(chatMessage, ChatMessageDTO.class));
         if (ValidatorUtil.isNotNullAndZero(command.getAssistantId())) {
             Assistant assistant = assistantMapper.selectById(command.getAssistantId());
             if (ValidatorUtil.isNotNull(assistant.getSystemPrompt())) {

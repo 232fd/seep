@@ -1,5 +1,5 @@
 # 该镜像需要依赖的基础镜像
-FROM openjdk:8-jre
+FROM eclipse-temurin:17-jre-jammy
 # 指定维护者的名字
 MAINTAINER panday94 <710957166@qq.com>
 # 引用pom文件中JAR_FILE参数
@@ -15,8 +15,8 @@ RUN bash -c 'touch /app.jar'
 # 同步日志打印时间
 RUN ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 RUN echo "Asia/Shanghai" > /etc/timezone
-RUN dpkg-reconfigure -f noninteractive tzdata
 # 指定docker容器启动时运行jar包，为了缩短 Tomcat 启动时间，添加一个系统属性指向 “/dev/./urandom” 作为 Entropy Source
-ENTRYPOINT ["java","-Djava.security.egd=uploadFile:/dev/./urandom","-Duser.timezone=GMT+08","-jar","-Dspring.profiles.active=${SPRING_PROFILES_ACTIVE}","/app.jar"]
+ENV SPRING_PROFILES_ACTIVE=dev
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-Duser.timezone=GMT+08","-jar","/app.jar"]
 # 设置ADD、RUN、CMD、ENTRYPOINT等指令的工作目录
 WORKDIR /

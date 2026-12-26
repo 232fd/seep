@@ -12,7 +12,7 @@ import com.master.chat.common.constant.RedisConstants;
 import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.util.RedisUtils;
 import com.master.chat.framework.validator.ValidatorUtil;
@@ -25,7 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -95,18 +95,18 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, Dict> implements ID
 
     @Override
     public ResponseInfo<List<DictVO>> listDict(String type) {
-        return ResponseInfo.success(DozerUtil.convertor(listDictByType(type), DictVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(listDictByType(type), DictVO.class));
     }
 
     @Override
     public ResponseInfo<DictVO> getDictById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getDict(id), DictVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getDict(id), DictVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveDict(DictCommand command) {
-        Dict dict = DozerUtil.convertor(command, Dict.class);
+        Dict dict = BeanConvertUtil.convertor(command, Dict.class);
         dict.setCreateUser(command.getOperater());
         dictMapper.insert(dict);
         return ResponseInfo.success(dict.getId());
@@ -117,7 +117,7 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, Dict> implements ID
     public ResponseInfo updateDict(DictCommand command) {
         Dict dict = getDict(command.getId());
         dict.setUpdateUser(command.getOperater());
-        DozerUtil.convertor(command, dict);
+        BeanConvertUtil.convertor(command, dict);
         dictMapper.updateById(dict);
         return ResponseInfo.success();
     }

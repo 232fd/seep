@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.PostMapper;
 import com.master.chat.sys.mapper.SysUserPostMapper;
@@ -55,18 +55,18 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements IP
         qw.lambda().like(ValidatorUtil.isNotNull(query.getName()), Post::getName, query.getName());
         qw.lambda().like(ValidatorUtil.isNotNull(query.getStatus()), Post::getStatus, query.getStatus());
         qw.lambda().like(ValidatorUtil.isNotNull(query.get("code")), Post::getCode, query.get("code"));
-        return ResponseInfo.success(DozerUtil.convertor(postMapper.selectList(qw), PostVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(postMapper.selectList(qw), PostVO.class));
     }
 
     @Override
     public ResponseInfo<PostVO> getPostById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(postMapper.selectById(id), PostVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(postMapper.selectById(id), PostVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo savePost(PostCommand command) {
-        Post post = DozerUtil.convertor(command, Post.class);
+        Post post = BeanConvertUtil.convertor(command, Post.class);
         post.setCreateUser(command.getOperater());
         postMapper.insert(post);
         return ResponseInfo.success(post.getId());
@@ -75,7 +75,7 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements IP
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updatePost(PostCommand command) {
-        Post post = DozerUtil.convertor(command, Post.class);
+        Post post = BeanConvertUtil.convertor(command, Post.class);
         post.setUpdateUser(command.getOperater());
         postMapper.updateById(post);
         return ResponseInfo.success();

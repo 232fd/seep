@@ -15,7 +15,7 @@ server:
       # Tomcat启动初始化的线程数，默认值10
       min-spare: 100
   # 请求头内容大小
-  max-http-header-size: 102400
+  max-http-request-header-size: 102400
 # Actuator Web 访问端口
 management:
   endpoints:
@@ -41,6 +41,8 @@ spring:
   # bean定义允许覆盖
   main:
     allow-bean-definition-overriding: true
+    # 兼容旧代码中的循环依赖，Spring Boot 2.6+ 默认禁止
+    allow-circular-references: true
   # jackson时间格式化
   jackson:
     time-zone: GMT+8

@@ -6,7 +6,7 @@ import com.master.chat.common.annotation.Log;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.BusinessTypeEnum;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.util.ExcelUtil;
 import com.master.chat.framework.validator.group.UpdateGroup;
 import com.master.chat.sys.constant.SysLogTypeConstant;
@@ -19,7 +19,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -132,7 +132,7 @@ public class PostController extends BaseController {
     @Log(value = "系统账号导出", type = SysLogTypeConstant.ROLE, businessType = BusinessTypeEnum.EXPORT)
     public void export(HttpServletResponse response, @RequestParam Map map) throws IOException {
         List<PostVO> postVOS = postService.listPost(new Query(map)).getData();
-        ExcelUtil.write(response, "岗位列表", PostExcelDTO.class, DozerUtil.convertor(postVOS, PostExcelDTO.class));
+        ExcelUtil.write(response, "岗位列表", PostExcelDTO.class, BeanConvertUtil.convertor(postVOS, PostExcelDTO.class));
     }
 
 }

@@ -6,7 +6,7 @@ import com.master.chat.common.annotation.Log;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.BusinessTypeEnum;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.util.ExcelUtil;
 import com.master.chat.sys.constant.SysLogTypeConstant;
 import com.master.chat.sys.pojo.command.SysConfigCommand;
@@ -18,7 +18,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -151,7 +151,7 @@ public class SysConfigController extends BaseController {
     @Log(value = "系统配置导出", type = SysLogTypeConstant.CONFIG, businessType = BusinessTypeEnum.EXPORT)
     public void export(HttpServletResponse response, @RequestParam Map map) throws IOException {
         List<SysConfigVO> configVOS = configService.listConfig(new Query(map)).getData();
-        ExcelUtil.write(response, "系统参数列表", SysConfigExcelDTO.class, DozerUtil.convertor(configVOS, SysConfigExcelDTO.class));
+        ExcelUtil.write(response, "系统参数列表", SysConfigExcelDTO.class, BeanConvertUtil.convertor(configVOS, SysConfigExcelDTO.class));
     }
 
 }

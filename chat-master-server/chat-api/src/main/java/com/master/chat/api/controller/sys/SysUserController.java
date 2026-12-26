@@ -11,12 +11,11 @@ import com.master.chat.common.constant.SysConfigConstants;
 import com.master.chat.common.enums.BusinessTypeEnum;
 import com.master.chat.common.enums.OssEnum;
 import com.master.chat.common.enums.StatusEnum;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.config.SystemConfig;
 import com.master.chat.framework.listener.ExcelListener;
-import com.master.chat.framework.util.AliyunOSSUtil;
+import com.master.chat.framework.util.FileStorageUtil;
 import com.master.chat.framework.util.ExcelUtil;
-import com.master.chat.framework.util.TencentCOSUtil;
 import com.master.chat.framework.util.file.FileInfo;
 import com.master.chat.framework.util.file.FileUploadUtils;
 import com.master.chat.framework.validator.ValidatorUtil;
@@ -37,7 +36,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -167,7 +166,7 @@ public class SysUserController extends BaseController {
             return ResponseInfo.error("注册功能已关闭，无法注册！");
         }
         configService.validateCaptcha(registCommand.getCode(), registCommand.getUuid());
-        SysUserCommand command = DozerUtil.convertor(registCommand, SysUserCommand.class);
+        SysUserCommand command = BeanConvertUtil.convertor(registCommand, SysUserCommand.class);
         command.setStatus(StatusEnum.DISABLED.getValue());
         return sysUserService.saveSysUser(command);
     }
@@ -203,10 +202,8 @@ public class SysUserController extends BaseController {
             String filePath = SystemConfig.uploadPath + FileUploadUtils.getPathName(pathName);
             fileInfo = FileUploadUtils.upload(filePath, file);
             fileInfo.setFileUrl(SystemConfig.baseUrl + fileInfo.getFileUrl());
-        } else if (OssEnum.ALI.getValue().equals(extraInfo.getOssType())) {
-            fileInfo = AliyunOSSUtil.uploadFile(extraInfo, file, FileUploadUtils.getPathName(pathName));
-        } else if (OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
-            fileInfo = TencentCOSUtil.upload(extraInfo, file, FileUploadUtils.getPathName(pathName));
+        } else if (OssEnum.ALI.getValue().equals(extraInfo.getOssType()) || OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
+            fileInfo = FileStorageUtil.upload(extraInfo, file, FileUploadUtils.getPathName(pathName));
         } else {
             return ResponseInfo.validateFail("未知的上传文件方式，上传失败");
         }
@@ -325,7 +322,7 @@ public class SysUserController extends BaseController {
     @Log(value = "系统账号导出", type = SysLogTypeConstant.SYS_USER, businessType = BusinessTypeEnum.EXPORT)
     public void export(HttpServletResponse response, @RequestParam Map map) throws IOException {
         List<SysUserVO> sysUserVOS = sysUserService.listSysUser(new Query(map)).getData();
-        ExcelUtil.write(response, "用户列表", SysUserExcelDTO.class, DozerUtil.convertor(sysUserVOS, SysUserExcelDTO.class));
+        ExcelUtil.write(response, "用户列表", SysUserExcelDTO.class, BeanConvertUtil.convertor(sysUserVOS, SysUserExcelDTO.class));
     }
 
 }

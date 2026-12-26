@@ -30,7 +30,7 @@
 
 <script>
 import ScrollPane from './ScrollPane'
-import path from 'path'
+import path from '@/utils/path'
 
 export default {
   components: { ScrollPane },

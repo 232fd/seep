@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.OrderMapper;
 import com.master.chat.core.pojo.command.OrderCommand;
@@ -62,13 +62,13 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
 
     @Override
     public ResponseInfo<OrderVO> getOrderById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getOrder(id), OrderVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getOrder(id), OrderVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveOrder(OrderCommand command) {
-        Order order = DozerUtil.convertor(command, Order.class);
+        Order order = BeanConvertUtil.convertor(command, Order.class);
         order.setCreateUser(command.getOperater());
         orderMapper.insert(order);
         return ResponseInfo.success();
@@ -78,7 +78,7 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateOrder(OrderCommand command) {
         Order order = getOrder(command.getId());
-        DozerUtil.convertor(command, order);
+        BeanConvertUtil.convertor(command, order);
         order.setUpdateUser(command.getOperater());
         order.setUpdateTime(LocalDateTime.now());
         orderMapper.updateById(order);

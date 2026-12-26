@@ -21,30 +21,30 @@
     </modules>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <spring-boot.version>2.3.7.RELEASE</spring-boot.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
         <master-common.version>1.3.0</master-common.version>
 
         <gson.version>2.8.9</gson.version>
         <google.zxing.version>3.4.0</google.zxing.version>
         <commons.io.version>2.11.0</commons.io.version>
         <commons-lang3.version>3.12.0</commons-lang3.version>
-        <httpclient.version>4.5.2</httpclient.version>
-        <hutool.version>5.6.5</hutool.version>
-        <dozer.version>6.5.2</dozer.version>
-        <mybatis-plus.version>3.5.1</mybatis-plus.version>
-        <mysql.version>5.1.48</mysql.version>
-        <alibaba.druid.version>1.2.11</alibaba.druid.version>
-        <alibaba.fastjson.version>1.2.72</alibaba.fastjson.version>
+        <httpclient.version>4.5.14</httpclient.version>
+        <hutool.version>5.8.36</hutool.version>
+        <mybatis-plus.version>3.5.16</mybatis-plus.version>
+        <dynamic-datasource.version>4.6.0</dynamic-datasource.version>
+        <mysql.version>8.4.0</mysql.version>
+        <alibaba.druid.version>1.2.28</alibaba.druid.version>
+        <x-file-storage.version>2.3.0</x-file-storage.version>
+        <sms4j.version>3.3.7</sms4j.version>
+        <!-- fastjson 1.x 坐标，2.x 为兼容版本（fastjson2 内核，包名不变） -->
+        <alibaba.fastjson.version>2.0.57</alibaba.fastjson.version>
         <alibaba.oss.version>3.10.2</alibaba.oss.version>
         <alibaba.easyexcel.version>3.1.1</alibaba.easyexcel.version>
-        <aliyun-dysmsapi.version>1.1.0</aliyun-dysmsapi.version>
-        <dyplsapi20170525.version>2.0.1</dyplsapi20170525.version>
         <cos_api.version>5.6.97</cos_api.version>
-        <tencentcloud-sdk.version>3.1.700</tencentcloud-sdk.version>
-        <jjwt.version>0.9.1</jjwt.version>
+        <jjwt.version>0.12.6</jjwt.version>
         <p6spy.version>3.9.1</p6spy.version>
     </properties>
 
@@ -144,34 +144,46 @@
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
             </dependency>
-            <!-- dozer java bean转换类 -->
+            <!-- 文件存储统一框架 -->
             <dependency>
-                <groupId>com.github.dozermapper</groupId>
-                <artifactId>dozer-spring-boot-starter</artifactId>
-                <version>${dozer.version}</version>
+                <groupId>org.dromara.x-file-storage</groupId>
+                <artifactId>x-file-storage-core</artifactId>
+                <version>${x-file-storage.version}</version>
             </dependency>
-            <!--Mybatis-plus插件-->
+            <!-- 短信聚合框架 -->
+            <dependency>
+                <groupId>org.dromara.sms4j</groupId>
+                <artifactId>sms4j-core</artifactId>
+                <version>${sms4j.version}</version>
+            </dependency>
+            <!--Mybatis-plus插件(Spring Boot 3)-->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
-            <!--Mybatis-多数据源插件-->
+            <!--Mybatis-plus 分页等插件依赖的 jsqlparser 支持(3.5.9+ 拆分为独立包)-->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
                 <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!--Mybatis-多数据源插件(Spring Boot 3)-->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
+                <version>${dynamic-datasource.version}</version>
             </dependency>
             <!--mysql驱动 -->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
             <!-- 阿里数据库连接池 -->
             <dependency>
                 <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-starter</artifactId>
+                <artifactId>druid-spring-boot-3-starter</artifactId>
                 <version>${alibaba.druid.version}</version>
             </dependency>
             <!--Alibaba json工具类 -->
@@ -192,23 +204,6 @@
                     </exclusion>
                 </exclusions>
             </dependency>
-            <!--Alibaba sms 短信配置 -->
-            <dependency>
-                <groupId>com.aliyun</groupId>
-                <artifactId>aliyun-java-sdk-dysmsapi</artifactId>
-                <version>${aliyun-dysmsapi.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.aliyun</groupId>
-                <artifactId>dyplsapi20170525</artifactId>
-                <version>${dyplsapi20170525.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>com.google.code.gson</groupId>
-                        <artifactId>gson</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
             <!-- 阿里巴巴表格 -->
             <dependency>
                 <groupId>com.alibaba</groupId>
@@ -221,17 +216,23 @@
                 <artifactId>cos_api</artifactId>
                 <version>${cos_api.version}</version>
             </dependency>
-            <!--腾讯云 sms 短信 -->
-            <dependency>
-                <groupId>com.tencentcloudapi</groupId>
-                <artifactId>tencentcloud-sdk-java</artifactId>
-                <version>${tencentcloud-sdk.version}</version>
-            </dependency>
             <!-- jwt -->
             <dependency>
                 <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt</artifactId>
+                <artifactId>jjwt-api</artifactId>
                 <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
             </dependency>
             <!-- p6spy 数据库连接池性能分析 -->
             <dependency>
@@ -247,11 +248,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.14.1</version>
                 <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
+                    <release>${java.version}</release>
                     <encoding>${project.build.sourceEncoding}</encoding>
+                    <parameters>true</parameters>
                 </configuration>
             </plugin>
         </plugins>

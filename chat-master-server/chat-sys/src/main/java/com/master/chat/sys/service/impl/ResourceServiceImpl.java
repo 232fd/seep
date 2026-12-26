@@ -11,7 +11,7 @@ import com.master.chat.common.enums.IntEnum;
 import com.master.chat.common.enums.IntegerEnum;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.common.utils.StringUtil;
 import com.master.chat.common.utils.TreeUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
@@ -69,7 +69,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
     @Override
     public ResponseInfo<List<ResourceVO>> listResource(QueryDTO query) {
-        return ResponseInfo.success(DozerUtil.convertor(resourceMapper.selectList(new QueryWrapper<Resource>().lambda()
+        return ResponseInfo.success(BeanConvertUtil.convertor(resourceMapper.selectList(new QueryWrapper<Resource>().lambda()
                 .like(ValidatorUtil.isNotNull(query.getName()), Resource::getName, query.getName())
                 .eq(ValidatorUtil.isNotNull(query.getStatus()), Resource::getStatus, query.getStatus())
                 .orderByAsc(Resource::getSort)), ResourceVO.class));
@@ -94,7 +94,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
     @Override
     public ResponseInfo<List<ResourceVO>> treeResourceByRoleId(Long roleId) {
-        List<ResourceVO> list = DozerUtil.convertor(listResource(false, false, true), ResourceVO.class);
+        List<ResourceVO> list = BeanConvertUtil.convertor(listResource(false, false, true), ResourceVO.class);
         List<Long> resourceids = roleResourceMapper.getResourceIdByRoleId(roleId);
         list = list.stream().map(v -> {
             if (resourceids.contains(v.getId())) {
@@ -130,13 +130,13 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
     @Override
     public ResponseInfo<ResourceVO> getResourceById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(resourceMapper.selectById(id), ResourceVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(resourceMapper.selectById(id), ResourceVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveResource(ResourceCommand command) {
-        Resource resource = DozerUtil.convertor(command, Resource.class);
+        Resource resource = BeanConvertUtil.convertor(command, Resource.class);
         resource.setCreateUser(command.getOperater());
         resourceMapper.insert(resource);
         return ResponseInfo.success(resource.getId());
@@ -146,7 +146,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateResource(ResourceCommand command) {
         Resource resource = getResource(command.getId());
-        DozerUtil.convertor(command, resource);
+        BeanConvertUtil.convertor(command, resource);
         resource.setUpdateUser(command.getOperater());
         resourceMapper.updateById(resource);
         return ResponseInfo.success();

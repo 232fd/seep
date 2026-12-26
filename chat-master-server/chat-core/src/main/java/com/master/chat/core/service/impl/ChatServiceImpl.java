@@ -9,7 +9,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.common.utils.SnowFlakeUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.framework.validator.base.BaseAssert;
@@ -22,7 +22,7 @@ import com.master.chat.core.service.IChatService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
@@ -68,7 +68,7 @@ public class ChatServiceImpl extends ServiceImpl<ChatMapper, Chat> implements IC
 
     @Override
     public ResponseInfo<ChatVO> getChatById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getChat(id), ChatVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getChat(id), ChatVO.class));
     }
 
     @Override
@@ -94,7 +94,7 @@ public class ChatServiceImpl extends ServiceImpl<ChatMapper, Chat> implements IC
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo<ChatVO> saveSSEChat(ChatCommand command) {
-        Chat chat = DozerUtil.convertor(command, Chat.class);
+        Chat chat = BeanConvertUtil.convertor(command, Chat.class);
         chat.setCreateUser(command.getOperater());
         chat.setChatNumber(String.valueOf(SnowFlakeUtil.snowflakeId()));
         if (ValidatorUtil.isNotNull(command.getAssistantId())) {

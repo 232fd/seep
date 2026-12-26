@@ -17,7 +17,7 @@ import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.BusinessException;
 import com.master.chat.common.exception.ErrorException;
 import com.master.chat.common.exception.ValidateException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.util.RedisUtils;
 import com.master.chat.framework.validator.ValidatorUtil;
@@ -30,8 +30,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.Resource;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -89,12 +89,12 @@ public class SysConfigServiceImpl extends ServiceImpl<SysConfigMapper, SysConfig
     @Override
     public ResponseInfo<List<SysConfigVO>> listConfig(Query query) {
         List<SysConfig> list = configMapper.selectList(getQw(query));
-        return ResponseInfo.success(DozerUtil.convertor(list, SysConfigVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(list, SysConfigVO.class));
     }
 
     @Override
     public ResponseInfo<SysConfigVO> getConfigById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getSysConfig(id), SysConfigVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getSysConfig(id), SysConfigVO.class));
     }
 
     @Override
@@ -116,7 +116,7 @@ public class SysConfigServiceImpl extends ServiceImpl<SysConfigMapper, SysConfig
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveConfig(SysConfigCommand command) {
-        SysConfig sysConfig = DozerUtil.convertor(command, SysConfig.class);
+        SysConfig sysConfig = BeanConvertUtil.convertor(command, SysConfig.class);
         sysConfig.setCreateUser(command.getOperater());
         configMapper.insert(sysConfig);
         redisUtil.set(getCacheKey(command.getConfigKey()), command.getConfigValue());
@@ -128,7 +128,7 @@ public class SysConfigServiceImpl extends ServiceImpl<SysConfigMapper, SysConfig
     public ResponseInfo updateConfig(SysConfigCommand command) {
         SysConfig sysConfig = getSysConfig(command.getId());
         sysConfig.setUpdateUser(command.getOperater());
-        DozerUtil.convertor(command, sysConfig);
+        BeanConvertUtil.convertor(command, sysConfig);
         configMapper.updateById(sysConfig);
         redisUtil.set(getCacheKey(command.getConfigKey()), command.getConfigValue());
         return ResponseInfo.success();

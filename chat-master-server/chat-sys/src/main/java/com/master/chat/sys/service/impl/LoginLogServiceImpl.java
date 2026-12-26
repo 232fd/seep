@@ -16,7 +16,7 @@ import com.master.chat.common.constant.RedisConstants;
 import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.utils.DateUtil;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.util.AddressUtil;
 import com.master.chat.framework.util.ApplicationContextUtil;
 import com.master.chat.framework.util.IPUtil;
@@ -29,7 +29,7 @@ import com.master.chat.sys.service.ILoginLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -81,7 +81,7 @@ public class LoginLogServiceImpl extends ServiceImpl<LoginLogMapper, LoginLog> i
 
     @Override
     public ResponseInfo<List<LoginLogVO>> listLoginLog(Query query) {
-        return ResponseInfo.success(DozerUtil.convertor(loginLogMapper.selectList(getQw(query)), LoginLogVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(loginLogMapper.selectList(getQw(query)), LoginLogVO.class));
     }
 
     @Override

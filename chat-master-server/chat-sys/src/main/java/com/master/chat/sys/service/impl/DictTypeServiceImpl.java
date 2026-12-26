@@ -9,7 +9,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.DictTypeMapper;
@@ -76,18 +76,18 @@ public class DictTypeServiceImpl extends ServiceImpl<DictTypeMapper, DictType> i
 
     @Override
     public ResponseInfo<List<DictTypeVO>> listDictType(Query query) {
-        return ResponseInfo.success(DozerUtil.convertor(dictTypeMapper.selectList(getQw(query)), DictTypeVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(dictTypeMapper.selectList(getQw(query)), DictTypeVO.class));
     }
 
     @Override
     public ResponseInfo<DictTypeVO> getDictTypeById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getDictType(id), DictTypeVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getDictType(id), DictTypeVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveDictType(DictTypeCommand command) {
-        DictType dictType = DozerUtil.convertor(command, DictType.class);
+        DictType dictType = BeanConvertUtil.convertor(command, DictType.class);
         dictType.setCreateUser(command.getOperater());
         dictTypeMapper.insert(dictType);
         return ResponseInfo.success(dictType.getId());
@@ -98,7 +98,7 @@ public class DictTypeServiceImpl extends ServiceImpl<DictTypeMapper, DictType> i
     public ResponseInfo updateDictType(DictTypeCommand command) {
         DictType dictType = getDictType(command.getId());
         dictType.setUpdateUser(command.getOperater());
-        DozerUtil.convertor(command, dictType);
+        BeanConvertUtil.convertor(command, dictType);
         dictTypeMapper.updateById(dictType);
         return ResponseInfo.success();
     }

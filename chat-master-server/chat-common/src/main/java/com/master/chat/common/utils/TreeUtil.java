@@ -30,7 +30,7 @@ public class TreeUtil {
      * @return
      */
     public static List<Tree> tree(List<?> source) {
-        List<Tree> trees = com.master.chat.common.utils.DozerUtil.convertor(source, Tree.class);
+        List<Tree> trees = com.master.chat.common.utils.BeanConvertUtil.convertor(source, Tree.class);
         //获取父节点
         List<Tree> collect = trees.stream().filter(m -> m.getParentId() == 0).map(
                 (m) -> {
@@ -69,7 +69,7 @@ public class TreeUtil {
      * @return
      */
     public static <T, S> List<T> tree(List<S> source, Class<T> cs) {
-        List<T> trees = DozerUtil.convertor(source, cs);
+        List<T> trees = BeanConvertUtil.convertor(source, cs);
         //获取父节点
         List<T> collect = trees.stream().filter(m -> {
             try {

@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.quartz.mapper.SysJobLogMapper;
 import com.master.chat.quartz.pojo.command.qry.SysJobQry;
 import com.master.chat.quartz.pojo.entity.SysJobLog;
@@ -37,12 +37,12 @@ public class SysJobLogServiceImpl implements ISysJobLogService {
 
     @Override
     public ResponseInfo<List<SysJobLogVO>> listJobLog(SysJobQry query) {
-        return ResponseInfo.success(DozerUtil.convertor(jobLogMapper.listJobLog(query), SysJobLogVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(jobLogMapper.listJobLog(query), SysJobLogVO.class));
     }
 
     @Override
     public ResponseInfo<SysJobLogVO> getJobLogById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(jobLogMapper.selectById(id), SysJobLogVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(jobLogMapper.selectById(id), SysJobLogVO.class));
     }
 
     @Override

@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.ModelMapper;
 import com.master.chat.core.pojo.command.ModelCommand;
@@ -62,13 +62,13 @@ public class ModelServiceImpl extends ServiceImpl<ModelMapper, Model> implements
 
     @Override
     public ResponseInfo<ModelVO> getModelById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getModel(id), ModelVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getModel(id), ModelVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveModel(ModelCommand command) {
-        Model model = DozerUtil.convertor(command, Model.class);
+        Model model = BeanConvertUtil.convertor(command, Model.class);
         model.setCreateUser(command.getOperater());
         modelMapper.insert(model);
         return ResponseInfo.success();
@@ -78,7 +78,7 @@ public class ModelServiceImpl extends ServiceImpl<ModelMapper, Model> implements
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateModel(ModelCommand command) {
         Model model = getModel(command.getId());
-        DozerUtil.convertor(command, model);
+        BeanConvertUtil.convertor(command, model);
         model.setUpdateUser(command.getOperater());
         model.setUpdateTime(LocalDateTime.now());
         modelMapper.updateById(model);

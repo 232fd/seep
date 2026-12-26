@@ -2,7 +2,7 @@ package com.master.chat.quartz.util;
 
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.utils.DateUtil;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.common.utils.ExceptionUtil;
 import com.master.chat.framework.util.ApplicationContextUtil;
 import com.master.chat.quartz.constant.ScheduleConstants;
@@ -38,7 +38,7 @@ public abstract class AbstractQuartzJob implements Job {
     @Override
     public void execute(JobExecutionContext context) throws JobExecutionException {
         SysJob sysJob = new SysJob();
-        DozerUtil.convertor(context.getMergedJobDataMap().get(ScheduleConstants.TASK_PROPERTIES), sysJob);
+        BeanConvertUtil.convertor(context.getMergedJobDataMap().get(ScheduleConstants.TASK_PROPERTIES), sysJob);
         try {
             before(context, sysJob);
             if (sysJob != null) {

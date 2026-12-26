@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.SysLogMapper;
 import com.master.chat.sys.pojo.entity.SysLog;
@@ -57,7 +57,7 @@ public class SysLogServiceImpl extends ServiceImpl<SysLogMapper, SysLog> impleme
 
     @Override
     public ResponseInfo<List<SysLogVO>> listSysLog(Query query) {
-        return ResponseInfo.success(DozerUtil.convertor(sysLogMapper.selectList(getQw(query)), SysLogVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(sysLogMapper.selectList(getQw(query)), SysLogVO.class));
     }
 
     @Override

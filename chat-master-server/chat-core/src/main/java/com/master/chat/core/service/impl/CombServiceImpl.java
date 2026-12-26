@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.CombMapper;
 import com.master.chat.core.pojo.command.CombCommand;
@@ -62,13 +62,13 @@ public class CombServiceImpl extends ServiceImpl<CombMapper, Comb> implements IC
 
     @Override
     public ResponseInfo<CombVO> getCombById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getComb(id), CombVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getComb(id), CombVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveComb(CombCommand command) {
-        Comb comb = DozerUtil.convertor(command, Comb.class);
+        Comb comb = BeanConvertUtil.convertor(command, Comb.class);
         comb.setCreateUser(command.getOperater());
         combMapper.insert(comb);
         return ResponseInfo.success();
@@ -78,7 +78,7 @@ public class CombServiceImpl extends ServiceImpl<CombMapper, Comb> implements IC
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateComb(CombCommand command) {
         Comb comb = getComb(command.getId());
-        DozerUtil.convertor(command, comb);
+        BeanConvertUtil.convertor(command, comb);
         comb.setUpdateUser(command.getOperater());
         comb.setUpdateTime(LocalDateTime.now());
         combMapper.updateById(comb);

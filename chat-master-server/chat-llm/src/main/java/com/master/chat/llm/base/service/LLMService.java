@@ -10,7 +10,7 @@ import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.IntegerEnum;
 import com.master.chat.common.exception.BusinessException;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.llm.base.entity.ChatData;
 import com.master.chat.llm.base.exception.LLMException;
@@ -35,7 +35,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
@@ -193,7 +193,7 @@ public class LLMService {
         chatMessage.setParentMessageId(userMessage.getMessageId());
         gptService.saveChatMessage(chatMessage);
         gptService.updateMessageStatus(userMessage.getMessageId(), IntegerEnum.TWO.getValue());
-        return ResponseInfo.success(DozerUtil.convertor(chatMessage, ChatMessageDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(chatMessage, ChatMessageDTO.class));
     }
 
 

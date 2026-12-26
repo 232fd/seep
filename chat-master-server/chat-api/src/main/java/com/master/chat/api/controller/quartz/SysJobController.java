@@ -6,7 +6,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.constant.HttpConstant;
 import com.master.chat.common.enums.BusinessTypeEnum;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.exception.TaskException;
 import com.master.chat.framework.util.ExcelUtil;
 import com.master.chat.quartz.constant.QuartzConstants;
@@ -27,7 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
@@ -181,7 +181,7 @@ public class SysJobController extends BaseController {
     @Log(value = "导出定时任务", type = SysLogTypeConstant.JOB, businessType = BusinessTypeEnum.EXPORT)
     public void exportJob(HttpServletResponse response, SysJobQry query) throws IOException {
         List<SysJobVO> list = jobService.listJob(query).getData();
-        ExcelUtil.write(response, "定时任务列表", SysJobExcelDTO.class, DozerUtil.convertor(list, SysJobExcelDTO.class));
+        ExcelUtil.write(response, "定时任务列表", SysJobExcelDTO.class, BeanConvertUtil.convertor(list, SysJobExcelDTO.class));
     }
 
     /**
@@ -246,7 +246,7 @@ public class SysJobController extends BaseController {
     @Log(value = "导出定时任务调度日志", type = SysLogTypeConstant.JOB, businessType = BusinessTypeEnum.EXPORT)
     public void exportJobLog(HttpServletResponse response, SysJobQry qry) throws IOException {
         List<SysJobLogVO> list = jobLogService.listJobLog(qry).getData();
-        ExcelUtil.write(response, "调度日志列表", SysJobLogExcelDTO.class, DozerUtil.convertor(list, SysJobLogExcelDTO.class));
+        ExcelUtil.write(response, "调度日志列表", SysJobLogExcelDTO.class, BeanConvertUtil.convertor(list, SysJobLogExcelDTO.class));
     }
 
 }

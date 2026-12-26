@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.yaml.snakeyaml.constructor.DuplicateKeyException;
 
-import javax.validation.ConstraintViolation;
-import javax.validation.ConstraintViolationException;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
 import java.util.stream.Collectors;
 
 /**
@@ -142,7 +142,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 处理请求参数格式错误 @RequestParam上validate失败后抛出的异常是javax.validation.ConstraintViolationException
+     * 处理请求参数格式错误 @RequestParam上validate失败后抛出的异常是jakarta.validation.ConstraintViolationException
      *
      * @param e
      * @return
