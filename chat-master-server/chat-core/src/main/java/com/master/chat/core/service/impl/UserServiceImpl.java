@@ -16,7 +16,7 @@ import com.master.chat.common.enums.ResponseEnum;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
 import com.master.chat.common.exception.ProhibitVisitException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.common.utils.RandomUtil;
 import com.master.chat.framework.util.CommonUtil;
 import com.master.chat.framework.util.JWTPasswordEncoder;
@@ -82,7 +82,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
 
     @Override
     public ResponseInfo<UserVO> getUserById(Long id) {
-        UserVO userVO = DozerUtil.convertor(getUser(id), UserVO.class);
+        UserVO userVO = BeanConvertUtil.convertor(getUser(id), UserVO.class);
         if (ValidatorUtil.isNull(userVO)) {
             throw new ProhibitVisitException("会员用户信息不存在，无法操作");
         }
@@ -96,7 +96,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         if (ValidatorUtil.isNull(user)) {
             throw new ProhibitVisitException("会员用户信息不存在，无法操作");
         }
-        UserVO userVO = DozerUtil.convertor(user, UserVO.class);
+        UserVO userVO = BeanConvertUtil.convertor(user, UserVO.class);
         userVO.setTel(CommonUtil.mobileEncrypt(userVO.getTel()));
         return ResponseInfo.success(userVO);
     }
@@ -109,7 +109,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         } else if (username.startsWith(UserTypeEnum.USERNAME.getPrefix())) {
             user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getTel, username.replace(UserTypeEnum.USERNAME.getPrefix(), StringPoolConstant.EMPTY)));
         }
-        return ResponseInfo.success(DozerUtil.convertor(user, UserVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(user, UserVO.class));
     }
 
     @Override
@@ -117,7 +117,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     public ResponseInfo<UserVO> loginByTel(String tel, String password, String shareCode) {
         User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getTel, tel));
         if (ValidatorUtil.isNotNull(user)) {
-            return ResponseInfo.success(DozerUtil.convertor(user, UserVO.class));
+            return ResponseInfo.success(BeanConvertUtil.convertor(user, UserVO.class));
         }
         String name = "用户" + RandomUtil.randomString(8);
         user = User.builder()
@@ -135,7 +135,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             user.setNum(appInfo.getFreeNum());
         }
         userMapper.insert(user);
-        return ResponseInfo.success(DozerUtil.convertor(user, UserVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(user, UserVO.class));
     }
 
     @Override
@@ -145,7 +145,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         if (ValidatorUtil.isNotNull(user)) {
             return ResponseInfo.customizeError(ResponseEnum.TEL_IS_EXIST);
         }
-        user = DozerUtil.convertor(command, User.class);
+        user = BeanConvertUtil.convertor(command, User.class);
         user.setCreateUser(command.getOperater());
         String name = "手机用户" + RandomUtil.randomString(6);
         user.setUid(UUID.fastUUID().toString());

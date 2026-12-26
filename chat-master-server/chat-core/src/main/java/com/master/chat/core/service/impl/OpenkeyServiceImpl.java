@@ -9,7 +9,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.util.CommonUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.OpenkeyMapper;
@@ -22,7 +22,7 @@ import com.master.chat.llm.base.key.KeyUpdaterFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -79,7 +79,7 @@ public class OpenkeyServiceImpl extends ServiceImpl<OpenkeyMapper, Openkey> impl
 
     @Override
     public ResponseInfo<OpenkeyVO> getOpenkeyById(Long id) {
-        OpenkeyVO openkeyVO = DozerUtil.convertor(getOpenkey(id), OpenkeyVO.class);
+        OpenkeyVO openkeyVO = BeanConvertUtil.convertor(getOpenkey(id), OpenkeyVO.class);
         openkeyVO.setAppKey(CommonUtil.passportEncrypt(openkeyVO.getAppKey()));
         openkeyVO.setAppSecret(CommonUtil.passportEncrypt(openkeyVO.getAppSecret()));
         return ResponseInfo.success(openkeyVO);
@@ -88,7 +88,7 @@ public class OpenkeyServiceImpl extends ServiceImpl<OpenkeyMapper, Openkey> impl
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveOpenkey(OpenkeyCommand command) {
-        Openkey openkey = DozerUtil.convertor(command, Openkey.class);
+        Openkey openkey = BeanConvertUtil.convertor(command, Openkey.class);
         openkey.setCreateUser(command.getOperater());
         openkeyMapper.insert(openkey);
         return ResponseInfo.success();

@@ -17,7 +17,7 @@ import com.master.chat.common.config.dto.AppInfoDTO;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.BusinessException;
 import com.master.chat.common.exception.ProhibitVisitException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.framework.validator.base.BaseAssert;
@@ -67,7 +67,7 @@ public class GptServiceImpl implements GptService {
     public ModelDTO getModel(String model) {
         Query query = new Query();
         query.put("model", model);
-        return DozerUtil.convertor(modelMapper.getModel(query), ModelDTO.class);
+        return BeanConvertUtil.convertor(modelMapper.getModel(query), ModelDTO.class);
     }
 
     @Override

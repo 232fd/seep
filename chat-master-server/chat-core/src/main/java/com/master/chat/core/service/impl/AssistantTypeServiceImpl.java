@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.AssistantTypeMapper;
 import com.master.chat.core.pojo.command.AssistantTypeCommand;
@@ -62,13 +62,13 @@ public class AssistantTypeServiceImpl extends ServiceImpl<AssistantTypeMapper, A
 
     @Override
     public ResponseInfo<AssistantTypeVO> getAssistantTypeById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getAssistantType(id), AssistantTypeVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getAssistantType(id), AssistantTypeVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveAssistantType(AssistantTypeCommand command) {
-        AssistantType assistantType = DozerUtil.convertor(command, AssistantType.class);
+        AssistantType assistantType = BeanConvertUtil.convertor(command, AssistantType.class);
         assistantType.setCreateUser(command.getOperater());
         assistantTypeMapper.insert(assistantType);
         return ResponseInfo.success();
@@ -78,7 +78,7 @@ public class AssistantTypeServiceImpl extends ServiceImpl<AssistantTypeMapper, A
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateAssistantType(AssistantTypeCommand command) {
         AssistantType assistantType = getAssistantType(command.getId());
-        DozerUtil.convertor(command, assistantType);
+        BeanConvertUtil.convertor(command, assistantType);
         assistantType.setUpdateUser(command.getOperater());
         assistantType.setUpdateTime(LocalDateTime.now());
         assistantTypeMapper.updateById(assistantType);

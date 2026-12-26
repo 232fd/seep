@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.AgreementMapper;
 import com.master.chat.core.pojo.command.AgreementCommand;
@@ -62,13 +62,13 @@ public class AgreementServiceImpl extends ServiceImpl<AgreementMapper, Agreement
 
     @Override
     public ResponseInfo<AgreementVO> getContentById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getContent(id), AgreementVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getContent(id), AgreementVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveContent(AgreementCommand command) {
-        Agreement agreement = DozerUtil.convertor(command, Agreement.class);
+        Agreement agreement = BeanConvertUtil.convertor(command, Agreement.class);
         agreement.setCreateUser(command.getOperater());
         agreementMapper.insert(agreement);
         return ResponseInfo.success();
@@ -78,7 +78,7 @@ public class AgreementServiceImpl extends ServiceImpl<AgreementMapper, Agreement
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateContent(AgreementCommand command) {
         Agreement agreement = getContent(command.getId());
-        DozerUtil.convertor(command, agreement);
+        BeanConvertUtil.convertor(command, agreement);
         agreement.setUpdateUser(command.getOperater());
         agreement.setUpdateTime(LocalDateTime.now());
         agreementMapper.updateById(agreement);

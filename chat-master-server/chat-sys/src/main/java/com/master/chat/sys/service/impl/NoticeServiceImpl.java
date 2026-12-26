@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.mapper.NoticeMapper;
@@ -64,13 +64,13 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
 
     @Override
     public ResponseInfo<NoticeVO> getNoticeById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(noticeMapper.selectById(id), NoticeVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(noticeMapper.selectById(id), NoticeVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveNotice(NoticeCommand command) {
-        Notice notice = DozerUtil.convertor(command, Notice.class);
+        Notice notice = BeanConvertUtil.convertor(command, Notice.class);
         notice.setCreateUser(command.getOperater());
         noticeMapper.insert(notice);
         return ResponseInfo.success();
@@ -79,7 +79,7 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateNotice(NoticeCommand command) {
-        Notice notice = DozerUtil.convertor(command, Notice.class);
+        Notice notice = BeanConvertUtil.convertor(command, Notice.class);
         notice.setUpdateUser(command.getOperater());
         noticeMapper.updateById(notice);
         return ResponseInfo.success();

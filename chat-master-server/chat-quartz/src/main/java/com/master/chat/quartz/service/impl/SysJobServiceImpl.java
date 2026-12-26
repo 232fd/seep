@@ -8,7 +8,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ValidateException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.exception.TaskException;
 import com.master.chat.framework.validator.ValidatorUtil;
@@ -28,7 +28,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.util.List;
 
 /**
@@ -96,18 +96,18 @@ public class SysJobServiceImpl implements ISysJobService {
 
     @Override
     public ResponseInfo<List<SysJobVO>> listJob(SysJobQry query) {
-        return ResponseInfo.success(DozerUtil.convertor(jobMapper.listJob(query), SysJobVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(jobMapper.listJob(query), SysJobVO.class));
     }
 
     @Override
     public ResponseInfo<SysJobVO> getJobById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(jobMapper.selectById(id), SysJobVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(jobMapper.selectById(id), SysJobVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public ResponseInfo insertJob(SysJobCommand command) throws SchedulerException, TaskException {
-        SysJob sysJob = DozerUtil.convertor(command, SysJob.class);
+        SysJob sysJob = BeanConvertUtil.convertor(command, SysJob.class);
         sysJob.setCreateUser(command.getOperater());
         int rows = jobMapper.insert(sysJob);
         if (rows > 0) {
@@ -121,7 +121,7 @@ public class SysJobServiceImpl implements ISysJobService {
     public ResponseInfo updateJob(SysJobCommand command) throws SchedulerException, TaskException {
         SysJob sysJob = getJob(command.getId());
         sysJob.setUpdateUser(command.getOperater());
-        DozerUtil.convertor(command, sysJob);
+        BeanConvertUtil.convertor(command, sysJob);
         int rows = jobMapper.updateById(sysJob);
         if (rows > 0) {
             updateSchedulerJob(sysJob, command.getJobGroup());

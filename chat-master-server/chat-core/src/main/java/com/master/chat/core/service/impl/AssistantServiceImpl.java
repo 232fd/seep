@@ -7,7 +7,7 @@ import com.master.chat.client.model.dto.Query;
 import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.core.mapper.AssistantMapper;
 import com.master.chat.core.pojo.command.AssistantCommand;
@@ -69,18 +69,18 @@ public class AssistantServiceImpl extends ServiceImpl<AssistantMapper, Assistant
         } else {
             assistants = assistantMapper.listAssistantRandom(query);
         }
-        return ResponseInfo.success(DozerUtil.convertor(assistants, AppAssistantVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(assistants, AppAssistantVO.class));
     }
 
     @Override
     public ResponseInfo<AssistantVO> getAssistantById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getAssistant(id), AssistantVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getAssistant(id), AssistantVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveAssistant(AssistantCommand command) {
-        Assistant assistant = DozerUtil.convertor(command, Assistant.class);
+        Assistant assistant = BeanConvertUtil.convertor(command, Assistant.class);
         assistant.setCreateUser(command.getOperater());
         assistantMapper.insert(assistant);
         return ResponseInfo.success();
@@ -90,7 +90,7 @@ public class AssistantServiceImpl extends ServiceImpl<AssistantMapper, Assistant
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateAssistant(AssistantCommand command) {
         Assistant assistant = getAssistant(command.getId());
-        DozerUtil.convertor(command, assistant);
+        BeanConvertUtil.convertor(command, assistant);
         assistant.setUpdateUser(command.getOperater());
         assistant.setUpdateTime(LocalDateTime.now());
         assistantMapper.updateById(assistant);

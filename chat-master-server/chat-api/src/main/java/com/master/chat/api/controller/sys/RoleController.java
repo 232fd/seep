@@ -9,7 +9,7 @@ import com.master.chat.common.api.IPageInfo;
 import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.BusinessTypeEnum;
 import com.master.chat.common.enums.StatusEnum;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.util.ExcelUtil;
 import com.master.chat.framework.validator.group.UpdateGroup;
 import com.master.chat.sys.constant.SysLogTypeConstant;
@@ -26,7 +26,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -164,7 +164,7 @@ public class RoleController extends BaseController {
     @Log(value = "系统账号导出", type = SysLogTypeConstant.ROLE, businessType = BusinessTypeEnum.EXPORT)
     public void export(HttpServletResponse response, @RequestParam Map map) throws IOException {
         List<RoleVO> roleVOS = roleService.listRole(new Query(map)).getData();
-        ExcelUtil.write(response, "角色列表", RoleExcelDTO.class, DozerUtil.convertor(roleVOS, RoleExcelDTO.class));
+        ExcelUtil.write(response, "角色列表", RoleExcelDTO.class, BeanConvertUtil.convertor(roleVOS, RoleExcelDTO.class));
     }
 
     /**

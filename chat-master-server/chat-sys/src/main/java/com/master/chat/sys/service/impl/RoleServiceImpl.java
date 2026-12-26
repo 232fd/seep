@@ -11,7 +11,7 @@ import com.master.chat.common.api.ResponseInfo;
 import com.master.chat.common.enums.LongEnum;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.exception.ErrorException;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.framework.base.BaseEntity;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.framework.validator.base.BaseAssert;
@@ -96,23 +96,23 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements IR
 
     @Override
     public ResponseInfo<List<RoleVO>> listRole(Query query) {
-        return ResponseInfo.success(DozerUtil.convertor(roleMapper.selectList(getQw(query)), RoleVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(roleMapper.selectList(getQw(query)), RoleVO.class));
     }
 
     @Override
     public ResponseInfo<List<RoleVO>> listRoleByIds(List<Long> ids) {
-        return ResponseInfo.success(DozerUtil.convertor(roleMapper.listByRoleIds(ids), RoleVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(roleMapper.listByRoleIds(ids), RoleVO.class));
     }
 
     @Override
     public ResponseInfo<RoleVO> getRoleById(Long id) {
-        return ResponseInfo.success(DozerUtil.convertor(getRole(id), RoleVO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(getRole(id), RoleVO.class));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo saveRole(RoleCommand command) {
-        Role role = DozerUtil.convertor(command, Role.class);
+        Role role = BeanConvertUtil.convertor(command, Role.class);
         role.setCreateUser(command.getOperater());
         roleMapper.insert(role);
         authorizationResource(command, role.getId());
@@ -123,7 +123,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements IR
     @Transactional(rollbackFor = Exception.class, transactionManager = "masterTransactionManager")
     public ResponseInfo updateRole(RoleCommand command) {
         Role role = getRole(command.getId());
-        DozerUtil.convertor(command, role);
+        BeanConvertUtil.convertor(command, role);
         role.setUpdateUser(command.getOperater());
         roleMapper.updateById(role);
         authorizationResource(command, role.getId());

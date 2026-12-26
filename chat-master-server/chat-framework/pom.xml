@@ -65,39 +65,40 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-pool2</artifactId>
         </dependency>
-        <!--Mybatis-plus插件-->
+        <!--Mybatis-plus插件(Spring Boot 3)-->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
         </dependency>
-        <!--Mybatis-多数据源插件-->
+        <!--Mybatis-plus 分页插件所需的 jsqlparser 支持-->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
+        </dependency>
+        <!--Mybatis-多数据源插件(Spring Boot 3)-->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
         </dependency>
         <!--Alibaba oss 文件上传-->
         <dependency>
             <groupId>com.aliyun.oss</groupId>
             <artifactId>aliyun-sdk-oss</artifactId>
         </dependency>
-        <!--Alibaba sms 短信配置 -->
+        <!--文件存储统一框架(OSS/COS 等) -->
         <dependency>
-            <groupId>com.aliyun</groupId>
-            <artifactId>aliyun-java-sdk-dysmsapi</artifactId>
+            <groupId>org.dromara.x-file-storage</groupId>
+            <artifactId>x-file-storage-core</artifactId>
         </dependency>
+        <!--短信聚合框架(阿里云/腾讯云等) -->
         <dependency>
-            <groupId>com.aliyun</groupId>
-            <artifactId>dyplsapi20170525</artifactId>
+            <groupId>org.dromara.sms4j</groupId>
+            <artifactId>sms4j-core</artifactId>
         </dependency>
         <!--腾讯云 cos 文件上传 -->
         <dependency>
             <groupId>com.qcloud</groupId>
             <artifactId>cos_api</artifactId>
-        </dependency>
-        <!--腾讯云 sms 短信 -->
-        <dependency>
-            <groupId>com.tencentcloudapi</groupId>
-            <artifactId>tencentcloud-sdk-java</artifactId>
         </dependency>
     </dependencies>
 

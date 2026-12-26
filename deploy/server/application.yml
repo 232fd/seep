@@ -15,7 +15,7 @@ server:
       # Tomcat启动初始化的线程数，默认值10
       min-spare: 100
   # 请求头内容大小
-  max-http-header-size: 102400
+  max-http-request-header-size: 102400
 # Actuator Web 访问端口
 management:
   endpoints:
@@ -41,6 +41,8 @@ spring:
   # bean定义允许覆盖
   main:
     allow-bean-definition-overriding: true
+    # 兼容旧代码中的循环依赖，Spring Boot 2.6+ 默认禁止
+    allow-circular-references: true
   # jackson时间格式化
   jackson:
     time-zone: GMT+8
@@ -54,20 +56,21 @@ spring:
   # 指定静态资源的路径
   resources:
     static-locations: classpath:/static/,classpath:/templates/
-    # 缓存
-  redis:
-    open: true  # 是否开启redis缓存  true开启   false关闭
-    database: 0
-    host: chat-master-redis
-    port: 6379
-    password:  # 密码（默认为空）
-    timeout: 6000  # 连接超时时长（毫秒
-    lettuce:
-      pool:
-        max-active: 1000  # 连接池最大连接数（使用负值表示没有限制）
-        max-wait: -1      # 连接池最大阻塞等待时间（使用负值表示没有限制）
-        max-idle: 10      # 连接池中的最大空闲连接
-        min-idle: 5       # 连接池中的最小空闲连接
+  # 缓存 (Spring Boot 3 起 redis 配置迁移到 spring.data.redis)
+  data:
+    redis:
+      open: true  # 是否开启redis缓存  true开启   false关闭
+      database: 0
+      host: chat-master-redis
+      port: 6379
+      password:  # 密码（默认为空）
+      timeout: 6000  # 连接超时时长（毫秒
+      lettuce:
+        pool:
+          max-active: 1000  # 连接池最大连接数（使用负值表示没有限制）
+          max-wait: -1      # 连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-idle: 10      # 连接池中的最大空闲连接
+          min-idle: 5       # 连接池中的最小空闲连接
   #指定数据源
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource

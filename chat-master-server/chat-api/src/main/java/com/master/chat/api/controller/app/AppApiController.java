@@ -12,9 +12,8 @@ import com.master.chat.common.enums.ResponseEnum;
 import com.master.chat.common.enums.SmsEnum;
 import com.master.chat.common.enums.StatusEnum;
 import com.master.chat.common.utils.RandomUtil;
-import com.master.chat.framework.util.AliyunSMSUtil;
+import com.master.chat.framework.util.SmsUtil;
 import com.master.chat.framework.util.RedisUtils;
-import com.master.chat.framework.util.TencentSMSUtil;
 import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.framework.validator.base.BaseAssert;
 import com.master.chat.core.constant.BaseConfigConstant;
@@ -82,10 +81,10 @@ public class AppApiController {
         if (ValidatorUtil.isNotNull(redisUtils.get(key))) {
             return ResponseInfo.customizeError(ResponseEnum.REPEAT_REQUEST_SMS);
         }
-        if (SmsEnum.ALI.getValue().equals(extraInfo.getSmsType())) {
-            AliyunSMSUtil.sendSms(extraInfo, tel, extraInfo.getRegisterTemplate(), map);
-        } else if (SmsEnum.TECENT.getValue().equals(extraInfo.getSmsType())) {
-            TencentSMSUtil.sendSms(extraInfo, tel, extraInfo.getRegisterTemplate(), new String[]{code});
+        if (SmsEnum.ALI.getValue().equals(extraInfo.getSmsType()) || SmsEnum.TECENT.getValue().equals(extraInfo.getSmsType())) {
+            Map<String, String> params = new HashMap<>(16);
+            params.put("code", code);
+            SmsUtil.sendSms(extraInfo, tel, extraInfo.getRegisterTemplate(), params);
         } else {
             return ResponseInfo.validateFail("未知的短信方式，发送失败");
         }

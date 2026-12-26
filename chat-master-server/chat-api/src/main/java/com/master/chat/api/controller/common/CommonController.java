@@ -8,7 +8,7 @@ import com.master.chat.common.constant.OssConstant;
 import com.master.chat.common.constant.RedisConstants;
 import com.master.chat.common.constant.StringPoolConstant;
 import com.master.chat.common.enums.*;
-import com.master.chat.common.utils.DozerUtil;
+import com.master.chat.common.utils.BeanConvertUtil;
 import com.master.chat.common.utils.RandomUtil;
 import com.master.chat.framework.config.SystemConfig;
 import com.master.chat.framework.util.*;
@@ -71,10 +71,8 @@ public class CommonController {
             fileInfo.setFileUrl(SystemConfig.baseUrl + fileInfo.getFileUrl());
             return ResponseInfo.success(fileInfo);
         }
-        if (OssEnum.ALI.getValue().equals(extraInfo.getOssType())) {
-            return ResponseInfo.success(AliyunOSSUtil.uploadFile(extraInfo, file, getPathName(pathName)));
-        } else if (OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
-            return ResponseInfo.success(TencentCOSUtil.upload(extraInfo, file, getPathName(pathName)));
+        if (OssEnum.ALI.getValue().equals(extraInfo.getOssType()) || OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
+            return ResponseInfo.success(FileStorageUtil.upload(extraInfo, file, getPathName(pathName)));
         }
         return ResponseInfo.validateFail("未知的上传文件方式，上传失败");
     }
@@ -107,10 +105,8 @@ public class CommonController {
         if (ValidatorUtil.isNull(extraInfo) || ValidatorUtil.isNull(extraInfo.getOssType()) || OssEnum.LOCAL.getValue().equals(extraInfo.getOssType())) {
             return ResponseInfo.validateFail("未开通oss上传功能");
         }
-        if (OssEnum.ALI.getValue().equals(extraInfo.getOssType())) {
-            return ResponseInfo.success(AliyunOSSUtil.uploadFile(extraInfo, file, getPathName(pathName)));
-        } else if (OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
-            return ResponseInfo.success(TencentCOSUtil.upload(extraInfo, file, getPathName(pathName)));
+        if (OssEnum.ALI.getValue().equals(extraInfo.getOssType()) || OssEnum.TECENT.getValue().equals(extraInfo.getOssType())) {
+            return ResponseInfo.success(FileStorageUtil.upload(extraInfo, file, getPathName(pathName)));
         }
         return ResponseInfo.validateFail("未知的上传文件方式，上传失败");
     }
@@ -159,10 +155,10 @@ public class CommonController {
         if (ValidatorUtil.isNotNull(redisUtils.get(key))) {
             return ResponseInfo.customizeError(ResponseEnum.REPEAT_REQUEST_SMS);
         }
-        if (SmsEnum.ALI.getValue().equals(extraInfo.getSmsType())) {
-            AliyunSMSUtil.sendSms(extraInfo, tel, extraInfo.getRegisterTemplate(), map);
-        } else if (SmsEnum.TECENT.getValue().equals(extraInfo.getSmsType())) {
-            TencentSMSUtil.sendSms(extraInfo, tel, extraInfo.getRegisterTemplate(), new String[]{code});
+        if (SmsEnum.ALI.getValue().equals(extraInfo.getSmsType()) || SmsEnum.TECENT.getValue().equals(extraInfo.getSmsType())) {
+            Map<String, String> params = new HashMap<>(16);
+            params.put("code", code);
+            SmsUtil.sendSms(extraInfo, tel, extraInfo.getRegisterTemplate(), params);
         } else {
             return ResponseInfo.validateFail("未知的短信方式，发送失败");
         }
@@ -180,7 +176,7 @@ public class CommonController {
      */
     @GetMapping("/dict/type/select")
     public ResponseInfo<List<SelectDTO>> listDictType() {
-        return ResponseInfo.success(DozerUtil.convertor(dictTypeService.listDictType(new Query()).getData(), SelectDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(dictTypeService.listDictType(new Query()).getData(), SelectDTO.class));
     }
 
     /**
@@ -204,7 +200,7 @@ public class CommonController {
      */
     @GetMapping("/post/select")
     public ResponseInfo<List<SelectDTO>> listPost() {
-        return ResponseInfo.success(DozerUtil.convertor(postService.listPost(new Query()).getData(), SelectDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(postService.listPost(new Query()).getData(), SelectDTO.class));
     }
 
     /**
@@ -216,7 +212,7 @@ public class CommonController {
      */
     @GetMapping("/role/select")
     public ResponseInfo<List<SelectDTO>> listRole() {
-        return ResponseInfo.success(DozerUtil.convertor(roleService.listRole(new Query()).getData(), SelectDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(roleService.listRole(new Query()).getData(), SelectDTO.class));
     }
 
     /**
@@ -228,7 +224,7 @@ public class CommonController {
      */
     @GetMapping("/resource/tree/select")
     public ResponseInfo<List<SelectDTO>> treeResourceBySelect() {
-        return ResponseInfo.success(DozerUtil.convertor(resourceService.treeResource(false, false, true).getData(), SelectDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(resourceService.treeResource(false, false, true).getData(), SelectDTO.class));
     }
 
     /**
@@ -253,7 +249,7 @@ public class CommonController {
     @GetMapping(value = "/sys-user/select")
     public ResponseInfo<List<SelectDTO>> listSysUser(@RequestParam(required = false) Map map) {
         List<SysUserVO> sysUserVOS = sysUserService.listSysUser(new Query(map)).getData();
-        return ResponseInfo.success(DozerUtil.convertor(sysUserVOS, SelectDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(sysUserVOS, SelectDTO.class));
     }
 
     /**
@@ -268,7 +264,7 @@ public class CommonController {
         Query query = new Query(map);
         query.put("status", StatusEnum.ENABLED.getValue());
         List<AssistantTypeVO> assistantTypes = assistantTypeService.listAssistantType(query).getData();
-        return ResponseInfo.success(DozerUtil.convertor(assistantTypes, SelectDTO.class));
+        return ResponseInfo.success(BeanConvertUtil.convertor(assistantTypes, SelectDTO.class));
     }
 
     public static void main(String[] args) {

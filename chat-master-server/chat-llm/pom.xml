@@ -44,6 +44,13 @@
             <groupId>cn.bigmodel.openapi</groupId>
             <artifactId>oapi-java-sdk</artifactId>
             <version>release-V4-2.0.2</version>
+            <exclusions>
+                <!-- 该 SDK 传递依赖的 jjwt 0.9.1 会覆盖项目使用的 jjwt 0.12.6，且 0.9.1 存在已知漏洞；实际未使用其 ApiTokenUtil -->
+                <exclusion>
+                    <groupId>io.jsonwebtoken</groupId>
+                    <artifactId>jjwt</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- 豆包 -->
         <dependency>
