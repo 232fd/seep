@@ -9,12 +9,16 @@ import com.master.chat.framework.validator.ValidatorUtil;
 import com.master.chat.sys.service.impl.ResourceServiceImpl;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.*;
 
 /**
@@ -32,6 +36,20 @@ public class JwtTokenUtils {
      * 密钥
      */
     private static final String SECRET = "chatmaster888";
+
+    /**
+     * 签名密钥：jjwt 0.12 要求 HS512 密钥不少于 64 字节，这里由 SECRET 经 SHA-512 派生为 512 位密钥
+     */
+    private static final SecretKey SIGNING_KEY = createSigningKey();
+
+    private static SecretKey createSigningKey() {
+        try {
+            byte[] keyBytes = MessageDigest.getInstance("SHA-512").digest(SECRET.getBytes(StandardCharsets.UTF_8));
+            return Keys.hmacShaKeyFor(keyBytes);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("初始化JWT签名密钥失败", e);
+        }
+    }
 
     /**
      * 获取登录用户信息
@@ -58,11 +76,11 @@ public class JwtTokenUtils {
         claims.put("admind", userDetail.getAdmind());
         claims.put("role", userDetail.getRole());
         return Jwts.builder()
-                .setClaims(claims)
+                .claims(claims)
                 // 用户名写入标题
-                .setSubject(userDetail.getUsername())
-                .setExpiration(new Date(System.currentTimeMillis() + RedisConstants.EXPIRE_TIME))
-                .signWith(SignatureAlgorithm.HS512, SECRET)
+                .subject(userDetail.getUsername())
+                .expiration(new Date(System.currentTimeMillis() + RedisConstants.EXPIRE_TIME))
+                .signWith(SIGNING_KEY, Jwts.SIG.HS512)
                 .compact();
     }
 
@@ -121,10 +139,11 @@ public class JwtTokenUtils {
         // 解析 Token
         Claims claims = Jwts.parser()
                 // 验签
-                .setSigningKey(SECRET)
+                .verifyWith(SIGNING_KEY)
+                .build()
                 // 去掉 Bearer
-                .parseClaimsJws(token.replace(AuthConstant.JWT_TOKEN_PREFIX, StringPoolConstant.EMPTY))
-                .getBody();
+                .parseSignedClaims(token.replace(AuthConstant.JWT_TOKEN_PREFIX, StringPoolConstant.EMPTY))
+                .getPayload();
         return claims;
     }
 
